@@ -17,20 +17,22 @@
 
 - Strict preservation rule: existing design system (fonts, colors, gradients, spacing, buttons, cards, animations, layouts) must be reused for all new pages; no new design language.
 - Imagery direction: premium business environments, people, management — not tech-product screenshots.
-- Navigation: Home, Serve, Solutions (dropdown: Overview, Apps, Business, AI, Pro — works on desktop hover and mobile expand), How, About, Contact + Let's Talk button.
+- Navigation: Home, Serve, Solutions (dropdown: Apps, Business, AI, Pro — works on desktop hover and mobile expand), How, About, Contact + Let's Talk button.
 - Footer links to all main and solution pages, keeping original style.
 
 ## Decisions, constraints & rationale
 
-- Original homepage content moved intact to `/solutions`; new premium homepage built at `/` reusing existing components.
+- Original homepage content moved intact to `/serve`; new premium homepage built at `/` reusing existing components.
 - Routes: `/serve`, `/apps`, `/business`, `/ai`, `/pro`, `/how-it-works`, `/about`, `/contact`.
 - Old `/how` URL redirects to `/how-it-works` to preserve old links.
 - How, About, Contact pages retain all existing content/forms; contact email submission unchanged, interest chips extended to six categories (Business Management, Apps, AI, Professional Services, Investment/New Business Setup, Multi-location).
 - Four solution pages interconnected via shared "Four connected parts. One ecosystem." links block.
+- Solutions Overview page (`/solutions`) removed per user request: page and route deleted; dropdown/footer references removed; homepage "Explore Our Ecosystem" buttons (hero + final CTA) now point to `/serve`. User was offered alternative targets (e.g. Minchi Business) — final destination not confirmed.
 - Stack: Vite + React. Preserve all integrations, forms, existing assets and wording; SEO metadata per page added.
 
 ## Open questions & assumptions
 
 - Live-browser verification not yet done: visual pass recommended, especially the Solutions dropdown on mobile.
 - Assumed existing contact form submission flow is fully functional post-upgrade; needs real submission test.
-- Sitemap/internal-link sweep and console-error check not explicitly confirmed.
+- Sitemap/internal-link sweep and console-error check not explicitly confirmed after Solutions Overview removal.
+- Destination of homepage "Explore Our Ecosystem" buttons (currently `/serve`) not explicitly confirmed by user.

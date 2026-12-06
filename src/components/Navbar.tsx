@@ -4,7 +4,6 @@ import { Menu, X, ArrowRight, ChevronDown, LayoutGrid, Building2, Sparkles, Badg
 import Logo from './Logo';
 
 const solutions = [
-  { label: 'Solutions Overview', to: '/solutions', icon: LayoutGrid, desc: 'The full Minchi ecosystem' },
   { label: 'Minchi Apps', to: '/apps', icon: LayoutGrid, desc: 'You manage your business' },
   { label: 'Minchi Business', to: '/business', icon: Building2, desc: 'We manage your information' },
   { label: 'Minchi AI', to: '/ai', icon: Sparkles, desc: 'Ask your business. Get answers.' },
@@ -87,7 +86,7 @@ export default function Navbar() {
     };
   }, [open]);
 
-  const isSolutionsActive = ['/solutions', '/apps', '/business', '/ai', '/pro'].some((p) =>
+  const isSolutionsActive = ['/apps', '/business', '/ai', '/pro'].some((p) =>
     location.pathname.startsWith(p)
   );
 

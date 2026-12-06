@@ -3,7 +3,6 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import Home from './pages/Home';
-import Solutions from './pages/Solutions';
 import Serve from './pages/Serve';
 import Apps from './pages/Apps';
 import Business from './pages/Business';
@@ -25,7 +24,6 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/serve" element={<Serve />} />
-            <Route path="/solutions" element={<Solutions />} />
             <Route path="/apps" element={<Apps />} />
             <Route path="/business" element={<Business />} />
             <Route path="/pro" element={<Pro />} />

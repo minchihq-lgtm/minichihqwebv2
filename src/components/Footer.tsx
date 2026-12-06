@@ -7,7 +7,6 @@ const columns = [
   {
     title: 'Solutions',
     links: [
-      { label: 'Solutions Overview', to: '/solutions' },
       { label: 'Minchi Business', to: '/business' },
       { label: 'Minchi Apps', to: '/apps' },
       { label: 'Minchi Pro', to: '/pro' },
