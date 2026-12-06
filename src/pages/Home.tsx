@@ -64,9 +64,9 @@ const reasons = [
 ];
 
 const clientLogos = [
-'A2 Restaurant',
-'Aliment Cafe',
-'Baboo Ocean Café',
+'A2',
+'Aliment',
+'Baboo Ocean',
 'Breathe Collections',
 'Cactus',
 'COCO Kitchen',
@@ -79,7 +79,7 @@ const clientLogos = [
 'HASHI Japanese',
 'Heimat Hugs',
 'K Plus Food',
-'Kabala Sunset Cafe',
+'Kabala Sunset',
 'Kabalana Surf Hostel',
 'Kisa',
 'KOBA Lounge',
@@ -99,7 +99,7 @@ const clientLogos = [
 'The Roost',
 'Townhouse',
 'Unsung',
-'Zupiri Cafe',
+'Zupiri',
 ];
 
 export default function Home() {
