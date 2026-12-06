@@ -12,7 +12,8 @@ const interestOptions = [
   'Apps',
   'AI',
   'Professional Services',
-  'Investment / New Business Setup',
+  'Investment',
+  'New Business',
   'Multi-location Businesses',
   'Not sure',
 ] as const;
