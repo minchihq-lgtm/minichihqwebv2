@@ -217,6 +217,7 @@ export default function Contact() {
                   <p className="text-xs uppercase tracking-[0.18em] text-navy-300">Headquarters</p>
                   <p className="mt-2 font-display text-lg font-semibold">Minchi HQ</p>
                   <p className="mt-1 text-sm text-navy-200">Business. Refreshed.</p>
+                  <p className="mt-1 text-sm text-navy-200">Galle</p>
                 </div>
               </div>
             </Reveal>
