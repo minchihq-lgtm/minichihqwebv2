@@ -379,7 +379,7 @@ export default function Home() {
           </div>
           <div className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-navy-100 bg-navy-100 sm:grid-cols-3">
             {[
-              { value: '50+', label: 'cafes, restaurants and shops run on Minchi every day' },
+              { value: '50+', label: 'cafes, restaurants, shops and villas run on Minchi every day' },
               { value: '4', label: 'connected sections — Business, Apps, Pro and AI' },
               { value: '1', label: 'platform where all your business information lives' },
             ].map((s) => (
