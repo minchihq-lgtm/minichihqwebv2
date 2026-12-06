@@ -3,7 +3,7 @@ import { ArrowRight, Check, Hotel, Building2, UtensilsCrossed, Palmtree, Network
 import Reveal from '../components/Reveal';
 import Seo from '../components/Seo';
 import SolutionCrossLinks from '../components/SolutionCrossLinks';
-import { HeroNetworkIllustration } from '../components/Illustrations';
+import { HeroBusinessScene, PartnershipScene } from '../components/SceneIllustrations';
 
 const pillars = [
   {
@@ -63,6 +63,47 @@ const reasons = [
   },
 ];
 
+const clientLogos = [
+'A2 Restaurant - Hikkaduwa',
+'Aliment Cafe - Galle Fort',
+'Baboo Ocean Café - Ahangama',
+'Breathe Collections - Habaraduwa',
+'Cactus - Ahangama',
+'COCO Kitchen - Ahangama',
+'Cozy Corner - Unawatuna',
+'Crave - Ahangama',
+'Crust - Ahangama',
+'Dream Cabana - Dalawella',
+'Galle Smoke Kitchen',
+'Hakuna Matata - Ahangama',
+'HASHI Japanese - Kabalana',
+'Heimat Hugs - Habaraduwa',
+'Isuru Products - Bataduwa',
+'K Plus Food - Ahangama',
+'Kabala Sunset Cafe - Unawatuna',
+'Kabalana Surf Hostel',
+'Kisa - Goviyapana',
+'KOBA Lounge - Galle',
+'Lamana - Ahangama',
+'Ling - Ahangama',
+'Malu - Galle Fort',
+'Mellow Ahangama',
+'Mermaids Kitchen - Ahangama',
+'Roaming Retreat - Goviyapana',
+'Rollingpin Bakery - Ahangama',
+'Shans Star - Weligama',
+'Tap Bar - Grand Oriental Hotel',
+'Tapioca - Galle',
+'The Bus Stop - Ahangama',
+'The Cinnamon Trail - Ahangama',
+'The Garlic - Hikkaduwa/Arugambay',
+'The Roost - Unawatuna',
+'Townhouse - Ahangama',
+'Unsung - Midigama',
+'Weligama Laundry',
+'Zupiri Cafe - Goviyapana',
+];
+
 export default function Home() {
   return (
     <>
@@ -119,9 +160,32 @@ export default function Home() {
             <Reveal delay={2}>
               <div className="relative mt-10 lg:mt-0">
                 <div className="absolute inset-0 grid-bg opacity-40 rounded-full" aria-hidden />
-                <HeroNetworkIllustration className="relative w-full" />
+                <HeroBusinessScene className="relative w-full" />
               </div>
             </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== Trusted by growing businesses ===== */}
+      <section className="relative pb-20 lg:pb-28">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <div className="relative border-y border-navy-100 bg-white/60 py-8 overflow-hidden">
+            <p className="mb-6 text-center text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">
+              Trusted by growing businesses
+            </p>
+            <div className="relative">
+              <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-white to-transparent" aria-hidden />
+              <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-white to-transparent" aria-hidden />
+              <div className="marquee w-max items-center gap-14 pr-14">
+                {[...clientLogos, ...clientLogos].map((name, i) => (
+                  <span key={`${name}-${i}`} className="flex shrink-0 items-center gap-2.5 text-lg font-display font-semibold text-navy-300 whitespace-nowrap">
+                    <span className="h-2 w-2 rounded-full bg-navy-100" aria-hidden />
+                    {name}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -349,13 +413,9 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="grid items-center gap-12 lg:grid-cols-2">
             <Reveal>
-              <div className="overflow-hidden rounded-3xl border border-navy-100 shadow-[0_24px_60px_-20px_rgba(21,22,42,0.18)]">
-                <img
-                  src="https://images.pexels.com/photos/7433825/pexels-photo-7433825.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
-                  alt="Business professionals reviewing strategy together"
-                  loading="lazy"
-                  className="aspect-[4/3] w-full object-cover"
-                />
+              <div className="relative rounded-3xl bg-white border border-navy-100 p-8 lg:p-10">
+                <div className="absolute inset-0 grid-bg opacity-40 rounded-3xl" aria-hidden />
+                <PartnershipScene />
               </div>
             </Reveal>
             <div>

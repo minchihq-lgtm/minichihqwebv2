@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
 import Seo from '../components/Seo';
 import SolutionCrossLinks from '../components/SolutionCrossLinks';
+import { ServeScene } from '../components/SceneIllustrations';
 
 const segments = [
   {
@@ -11,42 +12,36 @@ const segments = [
     name: 'Hotels & Resorts',
     desc: 'Guest expectations are high and margins are thin. Minchi organises every invoice, shift, stock order and departmental report into one clear operational picture — so management can focus on the guest experience while ownership sees performance in real time.',
     points: ['Departmental cost visibility', 'Organised records for owners and investors', 'Professional reporting for year-end and audits'],
-    image: 'https://images.pexels.com/photos/8312027/pexels-photo-8312027.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
   },
   {
     icon: Building2,
     name: 'Villas & Private Properties',
     desc: 'Private properties run on trust, discretion and detail. Minchi keeps staffing, suppliers, maintenance and guest billing organised behind the scenes — with records always ready for owners, family offices and property managers.',
     points: ['Owner reporting without the admin chase', 'Staff and supplier information in one place', 'Prepared records for tax and compliance'],
-    image: 'https://images.pexels.com/photos/31199408/pexels-photo-31199408.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
   },
   {
     icon: UtensilsCrossed,
     name: 'Restaurants & Cafés',
     desc: 'Every cover, sale and supplier bill becomes structured information. From a single venue to a growing group, Minchi keeps daily operations flowing through Minchi Apps while our team turns the paperwork into clear reports.',
     points: ['Daily sales and stock, organised automatically', 'Supplier bills and staff records handled', 'Clear cost picture per venue'],
-    image: 'https://images.pexels.com/photos/941861/pexels-photo-941861.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
   },
   {
     icon: Palmtree,
     name: 'Tourism & Lifestyle Businesses',
     desc: 'Surf camps, experiences, retreats and boutique shops — lifestyle businesses live from season and story. Minchi handles the information side: bookings, sales, staff and season comparisons, organised and ready when decisions are made.',
     points: ['Season and location comparisons', 'Bookings and sales in one system', 'Records ready for investors and partners'],
-    image: 'https://images.pexels.com/photos/8414420/pexels-photo-8414420.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
   },
   {
     icon: Network,
     name: 'Business Groups & Multi-location Operations',
     desc: 'Running several venues or companies multiplies the paperwork — not the hours you have. Minchi brings every location into one system, so owners and directors see the whole group with the same clarity as a single shop.',
     points: ['One picture across all locations', 'Consistent processes in every venue', 'Group-level reporting for owners and boards'],
-    image: 'https://images.pexels.com/photos/7433853/pexels-photo-7433853.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
   },
   {
     icon: LineChart,
     name: 'Investors & New Business Developments',
     desc: 'Launching or acquiring a business means building the operational foundation from day one. Minchi sets up management, apps, professional support and reporting before the doors open — so the new venture starts organised, not improvised.',
     points: ['Management structure set up from day one', 'Apps, processes and reporting ready at launch', 'Professional network arranged for the new entity'],
-    image: 'https://images.pexels.com/photos/7792841/pexels-photo-7792841.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
   },
 ];
 
@@ -91,9 +86,10 @@ export default function Serve() {
                     ))}
                   </ul>
                 </div>
-                <div className="relative">
-                  <div className="overflow-hidden rounded-3xl border border-navy-100 shadow-[0_24px_60px_-20px_rgba(21,22,42,0.18)]">
-                    <img src={s.image} alt={s.name} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                <div className="relative rounded-3xl bg-white border border-navy-100 p-6 lg:p-8">
+                  <div className="absolute inset-0 grid-bg opacity-40 rounded-3xl" aria-hidden />
+                  <div className="relative">
+                    <ServeScene index={i} className="w-full" />
                   </div>
                 </div>
               </div>

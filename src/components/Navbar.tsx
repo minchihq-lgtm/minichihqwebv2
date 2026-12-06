@@ -12,7 +12,6 @@ const solutions = [
 ];
 
 const links = [
-  { label: 'Serve', to: '/serve' },
   { label: 'How', to: '/how-it-works' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact' },
@@ -125,8 +124,24 @@ export default function Navbar() {
               )}
             </NavLink>
 
-            <NavLink to="/serve" className="relative px-4 py-2 text-sm font-medium transition-colors duration-300 text-navy-500 hover:text-navy-800">
-              Serve
+            <NavLink
+              to="/serve"
+              className={({ isActive }) =>
+                `relative px-4 py-2 text-sm font-medium transition-colors duration-300 ${
+                  isActive ? 'text-navy-800' : 'text-navy-500 hover:text-navy-800'
+                }`
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  Serve
+                  <span
+                    className={`absolute left-4 right-4 -bottom-px h-px gradient-brand transition-transform duration-300 origin-left ${
+                      isActive ? 'scale-x-100' : 'scale-x-0'
+                    }`}
+                  />
+                </>
+              )}
             </NavLink>
 
             <div className="group relative">
@@ -146,7 +161,7 @@ export default function Navbar() {
               <SolutionsMenu layout="desktop" />
             </div>
 
-            {links.slice(0, 2).map((l) => (
+            {links.map((l) => (
               <NavLink
                 key={l.to}
                 to={l.to}
