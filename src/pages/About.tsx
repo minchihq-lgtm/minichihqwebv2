@@ -6,6 +6,7 @@ import Reveal from '../components/Reveal';
 import Seo from '../components/Seo';
 import LeaderModal, { type Leader } from '../components/LeaderModal';
 import { AboutIllustration } from '../components/Illustrations';
+import { baseSchemas, webPageSchema, breadcrumbSchema } from '../lib/seo';
 
 const values = [
   {
@@ -158,8 +159,21 @@ export default function About() {
   return (
     <>
       <Seo
-        title="About — Minchi"
-        description="Minchi combines technology and professional services to help businesses manage information and operations more effectively."
+        title="About Minchi | Business, Technology & Professional Services"
+        description="Minchi, by Keenfor (Pvt) Ltd, combines technology and professional services to help businesses manage information and operations more effectively."
+        path="/about"
+        structuredData={[
+          ...baseSchemas(),
+          webPageSchema(
+            'About Minchi | Business, Technology & Professional Services',
+            '/about',
+            'Minchi combines technology and professional services to help businesses manage information and operations more effectively.'
+          ),
+          breadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'About', path: '/about' },
+          ]),
+        ]}
       />
       <PageHero
         eyebrow="About Minchi"
