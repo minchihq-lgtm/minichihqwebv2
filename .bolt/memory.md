@@ -27,8 +27,9 @@
 - Original homepage content moved intact to `/serve`; new premium homepage at `/`. Routes: `/serve`, `/apps`, `/business`, `/ai`, `/pro`, `/how-it-works`, `/about`, `/contact`, `/privacy`, `/terms`, 404 page. `/how` redirects to `/how-it-works`.
 - Solutions Overview page (`/solutions`) removed; dropdown/footer references cleaned; homepage "Explore Our Ecosystem" buttons currently point to `/serve` (alternative targets offered, unconfirmed).
 - Four solution pages interconnected via "Four connected parts. One ecosystem." links block.
-- Contact page: FormSubmit AJAX, main form + WhatsApp panel layout preserved; added honeypot + minimum fill-time bot protection (`_captcha: false` remains). Interest chips: six categories.
-- SEO: SEO component (title/description/canonical/OG/Twitter/robots) on every route; canonical `https://minchihq.com`; sitemap.xml (11 pages), robots.txt; Organization/WebSite/WebPage/BreadcrumbList JSON-LD (real social profiles only); fixed How It Works metadata not executing (was nested in a function); generated 1200×630 social preview + favicon from existing logo.
+- Contact page: FormSubmit AJAX, main form + WhatsApp panel layout preserved; honeypot + minimum fill-time bot protection (`_captcha: false` remains). Interest chips: six categories.
+- SEO: SEO component (title/description/canonical/OG/Twitter/robots) on every route; canonical `https://minchihq.com`; sitemap.xml (11 pages), robots.txt; Organization/WebSite/WebPage/BreadcrumbList JSON-LD (real social profiles only); generated 1200×630 social preview + favicon from existing logo.
+- Search Console: `google-site-verification` meta tag (`d4qj17WBgT3qCfKflWYFOCprda5VdTCTwRwX94862h0`) added to head, confirmed in build. Sitemap submission to happen after user verifies.
 - Performance: Google Fonts preconnected stylesheet links in HTML head; build ≈111 KB gzipped JS, 7 KB CSS.
 - Security: no exposed secrets in frontend; `.env` git-ignored; Supabase dependency installed but unused on the site; deployment headers file added (CSP allowing Google Fonts + FormSubmit, HSTS, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, frame protection) — effective only if host supports headers file format.
 - Stack: Vite + React; preserve integrations, forms, assets, wording.
@@ -37,7 +38,8 @@
 
 - Finance module inconsistency on Apps page (unresolved, left as-is): "Live" status vs. platform indicators showing Web/Android/iOS under development; eight modules claimed but only seven named (Assets omitted).
 - Homepage "Explore Our Ecosystem" destination (`/serve`) not explicitly confirmed.
-- Analytics: none configured except a preserved Facebook verification tag; needs tracking ID/Search Console access from user.
+- Analytics: no GA4 tracking yet — awaiting GA4 Measurement ID (format `G-XXXXXXXXXX`) from user; Search Console verification tag added.
 - SPA 404s return HTTP 200; proper status codes need host server config.
 - Security headers require confirmation that the host honors the headers file.
+- Search Console verification pending until site is deployed; sitemap submission to follow.
 - Live-browser verification still recommended: Solutions dropdown on mobile, contact form submission, visual pass.
