@@ -2,37 +2,42 @@
 
 ## Product intent & audience
 
-- Project: upgrade (not redesign) of minchihq.com — Minchi, a connected business-management ecosystem for premium clients (management + people + technology + professional expertise).
-- Target audience: foreign business owners/investors in Sri Lanka; luxury hotels, resorts, villas, restaurants; established and multi-location businesses; high-profile professionals; investors launching/expanding.
-- Ecosystem pillars: Minchi Apps, Minchi Business (back office), Minchi AI, Minchi Pro (independent professionals — accounting, audit, tax, legal, HR, advisory; services provided independently, arranged separately).
-- Positioning: premium partnership, people/management-first; explicitly avoid SaaS/tech-landing-page look.
+- Upgrade (not redesign) of minchihq.com — Minchi, a premium connected business-management ecosystem for foreign business owners/investors in Sri Lanka (luxury hotels, resorts, villas, restaurants, multi-location businesses, high-profile professionals, investors).
+- Four pillars: Minchi Business, Minchi Apps, Minchi AI, Minchi Pro. No discontinued products (Minchi Drive, Minchi Operate as offering, Minchi Guest App); "Operate Team" only as internal team reference.
+- Eight Apps modules plus a distinct central Finance module; Foods is not merged with Sales; the six `/serve` audience segments stay on that page (no separate pages).
+- Login/signup links point to the separate app at business.minchihq.com (not part of this site).
 
 ## Brand personality & voice
 
-- Premium, confident, partner-like tone aimed at high-end owners and investors.
-- Hero headline chosen: "Your business deserves a better way to operate." Primary CTA: "Partner with Minchi"; secondary: "Explore Our Ecosystem."
-- Do not invent company achievements or credentials.
+- Premium, confident, partner-like tone; explicitly avoid SaaS/tech-landing-page look.
+- Hero: "Your business deserves a better way to operate." CTAs: "Partner with Minchi" / "Explore Our Ecosystem".
+- Brand language: **Business. Refreshed.** / **Let's Refresh.**
+- Do not invent achievements, credentials, legal claims, or tracking IDs.
 
 ## Visual design & UX direction
 
-- Strict preservation rule: existing design system (fonts, colors, gradients, spacing, buttons, cards, animations, layouts) must be reused for all new pages; no new design language.
-- Imagery direction: premium business environments, people, management — not tech-product screenshots.
-- Navigation: Home, Serve, Solutions (dropdown: Apps, Business, AI, Pro — works on desktop hover and mobile expand), How, About, Contact + Let's Talk button.
-- Footer links to all main and solution pages, keeping original style.
+- Strict preservation: existing design system (fonts, colors, gradients, spacing, buttons, cards, animations, layouts) reused everywhere; no new design language.
+- Palette: ~90% white, Navy `#15162A`, Orange `#FF5C1A`, Yellow `#FFCB01`, orange-to-yellow gradient accent.
+- Imagery: premium business environments/people, not tech screenshots.
+- Nav: Home, Serve, Solutions (dropdown: Apps, Business, AI, Pro — desktop hover + mobile expand), How, About, Contact + Let's Talk button. Footer links to all main/solution pages in original style.
+- Accessibility baseline in place: reduced-motion support, semantic headings, aria-labels on icon buttons, accessible mobile menu, keyboard-accessible Solutions dropdown with focus ring, form labels programmatically linked; decorative SVGs `aria-hidden`.
 
 ## Decisions, constraints & rationale
 
-- Original homepage content moved intact to `/serve`; new premium homepage built at `/` reusing existing components.
-- Routes: `/serve`, `/apps`, `/business`, `/ai`, `/pro`, `/how-it-works`, `/about`, `/contact`.
-- Old `/how` URL redirects to `/how-it-works` to preserve old links.
-- How, About, Contact pages retain all existing content/forms; contact email submission unchanged, interest chips extended to six categories (Business Management, Apps, AI, Professional Services, Investment/New Business Setup, Multi-location).
-- Four solution pages interconnected via shared "Four connected parts. One ecosystem." links block.
-- Solutions Overview page (`/solutions`) removed per user request: page and route deleted; dropdown/footer references removed; homepage "Explore Our Ecosystem" buttons (hero + final CTA) now point to `/serve`. User was offered alternative targets (e.g. Minchi Business) — final destination not confirmed.
-- Stack: Vite + React. Preserve all integrations, forms, existing assets and wording; SEO metadata per page added.
+- Original homepage content moved intact to `/serve`; new premium homepage at `/`. Routes: `/serve`, `/apps`, `/business`, `/ai`, `/pro`, `/how-it-works`, `/about`, `/contact`, `/privacy`, `/terms`, 404 page. `/how` redirects to `/how-it-works`.
+- Solutions Overview page (`/solutions`) removed; dropdown/footer references cleaned; homepage "Explore Our Ecosystem" buttons currently point to `/serve` (alternative targets offered, unconfirmed).
+- Four solution pages interconnected via "Four connected parts. One ecosystem." links block.
+- Contact page: FormSubmit AJAX, main form + WhatsApp panel layout preserved; added honeypot + minimum fill-time bot protection (`_captcha: false` remains). Interest chips: six categories.
+- SEO: SEO component (title/description/canonical/OG/Twitter/robots) on every route; canonical `https://minchihq.com`; sitemap.xml (11 pages), robots.txt; Organization/WebSite/WebPage/BreadcrumbList JSON-LD (real social profiles only); fixed How It Works metadata not executing (was nested in a function); generated 1200×630 social preview + favicon from existing logo.
+- Performance: Google Fonts preconnected stylesheet links in HTML head; build ≈111 KB gzipped JS, 7 KB CSS.
+- Security: no exposed secrets in frontend; `.env` git-ignored; Supabase dependency installed but unused on the site; deployment headers file added (CSP allowing Google Fonts + FormSubmit, HSTS, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, frame protection) — effective only if host supports headers file format.
+- Stack: Vite + React; preserve integrations, forms, assets, wording.
 
 ## Open questions & assumptions
 
-- Live-browser verification not yet done: visual pass recommended, especially the Solutions dropdown on mobile.
-- Assumed existing contact form submission flow is fully functional post-upgrade; needs real submission test.
-- Sitemap/internal-link sweep and console-error check not explicitly confirmed after Solutions Overview removal.
-- Destination of homepage "Explore Our Ecosystem" buttons (currently `/serve`) not explicitly confirmed by user.
+- Finance module inconsistency on Apps page (unresolved, left as-is): "Live" status vs. platform indicators showing Web/Android/iOS under development; eight modules claimed but only seven named (Assets omitted).
+- Homepage "Explore Our Ecosystem" destination (`/serve`) not explicitly confirmed.
+- Analytics: none configured except a preserved Facebook verification tag; needs tracking ID/Search Console access from user.
+- SPA 404s return HTTP 200; proper status codes need host server config.
+- Security headers require confirmation that the host honors the headers file.
+- Live-browser verification still recommended: Solutions dropdown on mobile, contact form submission, visual pass.

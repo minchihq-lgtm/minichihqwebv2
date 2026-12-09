@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowRight, ArrowUp, Building2, Globe2, Cpu, Handshake, Compass, ShieldCheck, Crown, Briefcase, TrendingUp, Plus } from 'lucide-react';
+import { ArrowRight, ArrowUp, Building2, Globe2, Cpu, Handshake, Compass, ShieldCheck, Crown, TrendingUp, Plus } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
 import Seo from '../components/Seo';

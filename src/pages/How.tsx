@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import {
   ArrowRight, Building2, Coffee, Hotel, Shirt, Waves, UtensilsCrossed,
-  BarChart3, MessageSquare, Check, Globe2, Sparkles, TrendingUp,
+  Globe2, Sparkles,
 } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';

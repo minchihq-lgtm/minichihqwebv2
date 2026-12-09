@@ -1,7 +1,6 @@
 import type { SeoProps } from '../components/Seo';
 
 export const SITE_URL = 'https://minchihq.com';
-
 export const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
