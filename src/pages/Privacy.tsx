@@ -90,7 +90,7 @@ const sections: Section[] = [
           ['Subscription billing', 'Invoices, payment history and a saved-card token, with the card brand, last four digits, expiry date and cardholder name. Full card numbers are entered with our payment provider, PayHere, and are not stored by us.'],
           ['Devices and technical data', 'Device identifiers, platform, push notification tokens, last-seen times, IP addresses, and server and error logs.'],
           ['AI and support', 'Questions asked of Minchi AI, files uploaded to AI features, and messages or attachments sent to our support team.'],
-          ['Website', 'If you contact us, the details you send. Your browser stores your light or dark theme choice on your device. We do not use advertising or analytics cookies on this website. Fonts are loaded from Google Fonts, which receives your IP address when they load.'],
+          ['Website', 'If you contact us, the details you send. Your browser stores your light or dark theme choice on your device. We use Google Analytics to measure website traffic, which sets cookies on your device. Fonts are loaded from Google Fonts, which receives your IP address when they load.'],
         ],
       },
     ],
