@@ -32,7 +32,7 @@ const columns: { title: string; links: FooterLink[] }[] = [
     ],
   },
   {
-    title: 'Legal',
+    title: 'Access',
     links: [
       { label: 'Privacy', to: '/privacy' },
       { label: 'Terms', to: '/terms' },

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, Hotel, Building2, UtensilsCrossed, Palmtree, Network, LineChart, ShieldCheck, Users, Sparkles } from 'lucide-react';
+import { ArrowRight, Check, Hotel, Building2, UtensilsCrossed, Palmtree, Network, LineChart, ShieldCheck, Users, Sparkles, RadioTower } from 'lucide-react';
 import Reveal from '../components/Reveal';
 import Seo from '../components/Seo';
 import SolutionCrossLinks from '../components/SolutionCrossLinks';
@@ -67,7 +67,12 @@ const reasons = [
   {
     icon: Sparkles,
     title: 'One connected ecosystem',
-    body: 'Management, apps, intelligence and professional expertise work from the same truth — no more disconnected tools and scattered spreadsheets.',
+    body: 'Management, apps, intelligence, professionals and sensors work from the same truth — no more disconnected tools and scattered spreadsheets.',
+  },
+  {
+    icon: RadioTower,
+    title: 'Eyes on the physical business',
+    body: 'Connected sensors watch cold rooms, energy and equipment around the clock — so a problem is caught before it becomes a loss.',
   },
 ];
 
@@ -224,9 +229,9 @@ export default function Home() {
               </p>
             </Reveal>
           </div>
-          <div className="mt-14 grid gap-6 lg:grid-cols-3">
+          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {reasons.map((r, i) => (
-              <Reveal key={r.title} delay={(i + 1) as 1 | 2 | 3}>
+              <Reveal key={r.title} delay={(i + 1) as 1 | 2 | 3 | 4}>
                 <div className="h-full rounded-3xl bg-white border border-navy-100 p-8 transition-all duration-500 hover:shadow-[0_20px_50px_-20px_rgba(21,22,42,0.15)] hover:-translate-y-1">
                   <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl gradient-brand">
                     <r.icon className="h-5 w-5 text-white" />
@@ -245,7 +250,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="max-w-2xl">
             <Reveal>
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">The four pillars</span>
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">The five pillars</span>
             </Reveal>
             <Reveal delay={1}>
               <h2 className="mt-5 font-display text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tightest text-navy-800">
@@ -253,9 +258,9 @@ export default function Home() {
               </h2>
             </Reveal>
           </div>
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-14 grid gap-6 lg:grid-cols-2">
             {pillars.map((p, i) => (
-              <Reveal key={p.to} delay={((i % 2) + 1) as 1 | 2}>
+              <Reveal key={p.to} delay={((i % 2) + 1) as 1 | 2} className={i === 0 ? 'lg:col-span-2' : ''}>
                 <Link
                   to={p.to}
                   className={`group relative block h-full overflow-hidden rounded-3xl p-8 lg:p-10 transition-all duration-500 hover:-translate-y-1 ${

@@ -106,10 +106,6 @@ const journeySteps = [
 
 const collaboration = [
   {
-    title: 'The owners decide',
-    body: 'Three partners, three time zones, one shared view of all twelve businesses.',
-  },
-  {
     title: 'The teams operate',
     body: 'Staff in Sri Lanka run every cafe, hotel and shop on Minchi Apps — sales, stock, staff and bills.',
   },
@@ -329,13 +325,13 @@ export default function How() {
           </div>
 
           <Reveal delay={2}>
-            <div className="mt-12 rounded-3xl bg-navy-800 p-8 lg:p-10">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy-300">Their shared portfolio in Sri Lanka</p>
+            <div className="mt-12 rounded-3xl border border-navy-100 bg-white p-8 lg:p-10">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy-400">Their shared portfolio in Sri Lanka</p>
               <div className="mt-6 grid gap-4 sm:grid-cols-3 lg:grid-cols-6">
                 {portfolio.map((p) => (
-                  <div key={p.label} className="rounded-2xl bg-white/5 border border-white/10 px-4 py-5 text-center">
-                    <p.icon className="mx-auto h-5 w-5 text-brand-yellow" />
-                    <p className="mt-3 text-sm font-semibold text-white">{p.label}</p>
+                  <div key={p.label} className="rounded-2xl bg-navy-50/60 px-4 py-5 text-center">
+                    <p.icon className="mx-auto h-5 w-5 text-navy-800" />
+                    <p className="mt-3 text-sm font-semibold text-navy-800">{p.label}</p>
                   </div>
                 ))}
               </div>
