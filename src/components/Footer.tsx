@@ -9,15 +9,21 @@ const columns = [
     links: [
       { label: 'Minchi Business', to: '/business' },
       { label: 'Minchi Apps', to: '/apps' },
-      { label: 'Minchi Pro', to: '/pro' },
       { label: 'Minchi AI', to: '/ai' },
+      { label: 'Minchi IoT', to: '/iot' },
+      { label: 'Minchi Pro', to: '/pro' },
+    ],
+  },
+  {
+    title: 'Discover',
+    links: [
+      { label: 'Who We Serve', to: '/serve' },
+      { label: 'How It Works', to: '/how-it-works' },
     ],
   },
   {
     title: 'Company',
     links: [
-      { label: 'Who We Serve', to: '/serve' },
-      { label: 'How It Works', to: '/how-it-works' },
       { label: 'About Us', to: '/about' },
       { label: 'Work With Us', to: '/work' },
       { label: 'Contact Us', to: '/contact' },
@@ -41,7 +47,7 @@ export default function Footer() {
   return (
     <footer className="bg-navy-800 text-white">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 py-16 lg:py-20">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
+        <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr_0.8fr_1fr_0.8fr]">
           <div>
             <Logo variant="white" />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-navy-200">

@@ -3,43 +3,46 @@
 ## Product intent & audience
 
 - Upgrade (not redesign) of minchihq.com — Minchi, a premium connected business-management ecosystem for foreign business owners/investors in Sri Lanka (luxury hotels, resorts, villas, restaurants, multi-location businesses, high-profile professionals, investors).
-- Four pillars: Minchi Business, Minchi Apps, Minchi AI, Minchi Pro. No discontinued products (Minchi Drive, Minchi Operate as offering, Minchi Guest App); "Operate Team" only as internal team reference.
-- Eight Apps modules plus a distinct central Finance module; Foods is not merged with Sales; the six `/serve` audience segments stay on that page (no separate pages).
-- Login/signup links point to the separate app at business.minchihq.com (not part of this site).
+- Four pillars: Minchi Business, Minchi Apps, Minchi AI, Minchi Pro. Plus Minchi IoT (live) and Work With Us (careers) pages. No discontinued products (Minchi Drive, Minchi Operate as offering, Minchi Guest App); "Operate Team" only as internal team reference.
+- Eight Apps modules plus a distinct central Finance module; Foods not merged with Sales; six `/serve` audience segments stay on that page.
+- Login/signup links point to business.minchihq.com (separate app, not part of this site).
+- Minchi is "A Keenfor Company" — parent brand relationship shown in word mark.
 
 ## Brand personality & voice
 
 - Premium, confident, partner-like tone; explicitly avoid SaaS/tech-landing-page look.
-- Hero: "Your business deserves a better way to operate." CTAs: "Partner with Minchi" / "Explore Our Ecosystem".
-- Brand language: **Business. Refreshed.** / **Let's Refresh.**
+- Hero: "Your business deserves a better way to operate." CTAs: "Partner with Minchi" / "Explore Our Ecosystem". Brand language: **Business. Refreshed.** / **Let's Refresh.**
 - Do not invent achievements, credentials, legal claims, or tracking IDs.
 
 ## Visual design & UX direction
 
-- Strict preservation: existing design system (fonts, colors, gradients, spacing, buttons, cards, animations, layouts) reused everywhere; no new design language.
+- Strict preservation of existing design system (fonts, colors, gradients, spacing, buttons, cards, animations); no new design language.
 - Palette: ~90% white, Navy `#15162A`, Orange `#FF5C1A`, Yellow `#FFCB01`, orange-to-yellow gradient accent.
-- Imagery: premium business environments/people, not tech screenshots.
-- Nav: Home, Serve, Solutions (dropdown: Apps, Business, AI, Pro — desktop hover + mobile expand), How, About, Contact + Let's Talk button. Footer links to all main/solution pages in original style.
-- Accessibility baseline in place: reduced-motion support, semantic headings, aria-labels on icon buttons, accessible mobile menu, keyboard-accessible Solutions dropdown with focus ring, form labels programmatically linked; decorative SVGs `aria-hidden`.
+- Imagery: premium business environments/people, not tech screenshots. PageHero accepts custom SVG illustrations matching established style (e.g., Business hero pattern).
+- Nav: Solutions dropdown (Apps, Business, AI, Pro), Discover dropdown (How It Works, Serve), Company dropdown (About, Work, Contact) + Let's Talk button. Footer mirrors the same groups; Solutions column includes Minchi IoT. Logo word mark: "Minchi HQ | A Keenfor Company" (Keenfor line hidden on very small screens).
+- Accessibility baseline: reduced-motion support, semantic headings, aria-labels, accessible mobile menu, keyboard-accessible dropdowns with focus rings, linked form labels, decorative SVGs `aria-hidden`.
 
 ## Decisions, constraints & rationale
 
-- Original homepage content moved intact to `/serve`; new premium homepage at `/`. Routes: `/serve`, `/apps`, `/business`, `/ai`, `/pro`, `/how-it-works`, `/about`, `/contact`, `/privacy`, `/terms`, 404 page. `/how` redirects to `/how-it-works`.
-- Solutions Overview page (`/solutions`) removed; dropdown/footer references cleaned; homepage "Explore Our Ecosystem" buttons currently point to `/serve` (alternative targets offered, unconfirmed).
+- Routes: `/` (new premium homepage), `/serve` (original homepage content intact), `/apps`, `/business`, `/ai`, `/pro`, `/iot`, `/work`, `/how-it-works`, `/about`, `/contact`, `/privacy`, `/terms`, 404. `/how` redirects to `/how-it-works`; `/solutions` overview removed.
 - Four solution pages interconnected via "Four connected parts. One ecosystem." links block.
-- Contact page: FormSubmit AJAX, main form + WhatsApp panel layout preserved; honeypot + minimum fill-time bot protection (`_captcha: false` remains). Interest chips: six categories.
-- SEO: SEO component (title/description/canonical/OG/Twitter/robots) on every route; canonical `https://minchihq.com`; sitemap.xml (11 pages), robots.txt; Organization/WebSite/WebPage/BreadcrumbList JSON-LD (real social profiles only); generated 1200×630 social preview + favicon from existing logo.
-- Search Console: `google-site-verification` meta tag (`d4qj17WBgT3qCfKflWYFOCprda5VdTCTwRwX94862h0`) added to head, confirmed in build. Sitemap submission to happen after user verifies.
-- Performance: Google Fonts preconnected stylesheet links in HTML head; build ≈111 KB gzipped JS, 7 KB CSS.
-- Security: no exposed secrets in frontend; `.env` git-ignored; Supabase dependency installed but unused on the site; deployment headers file added (CSP allowing Google Fonts + FormSubmit, HSTS, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, frame protection) — effective only if host supports headers file format.
+- Contact page: FormSubmit AJAX, form + WhatsApp panel; honeypot + minimum fill-time bot protection (`_captcha: false`). Six interest chips.
+- Work page CV form: FormSubmit AJAX with file attachment (name, email, phone, position, portfolio, cover note, CV); same bot protections. FormSubmit 5 MB attachment limit; first submission requires one-time inbox activation — user must send a test application and confirm.
+- New custom hero illustrations built for `/iot` and `/work` matching existing SVG illustration style.
+- SEO: SEO component on every route; canonical `https://minchihq.com`; sitemap.xml (now includes `/iot`, `/work`), robots.txt; JSON-LD (real social profiles only); 1200×630 social preview + favicon.
+- Search Console: verification meta tag (`d4qj17WBgT3qCfKflWYFOCprda5VdTCTwRwX94862h0`) added; sitemap submission after user verifies.
+- Performance: preconnected Google Fonts; build ≈111 KB gzipped JS, 7 KB CSS.
+- Security: no exposed secrets; `.env` git-ignored; Supabase installed but unused; deployment headers file (CSP, HSTS, etc.) — effective only if host supports it.
 - Stack: Vite + React; preserve integrations, forms, assets, wording.
 
 ## Open questions & assumptions
 
-- Finance module inconsistency on Apps page (unresolved, left as-is): "Live" status vs. platform indicators showing Web/Android/iOS under development; eight modules claimed but only seven named (Assets omitted).
-- Homepage "Explore Our Ecosystem" destination (`/serve`) not explicitly confirmed.
-- Analytics: no GA4 tracking yet — awaiting GA4 Measurement ID (format `G-XXXXXXXXXX`) from user; Search Console verification tag added.
-- SPA 404s return HTTP 200; proper status codes need host server config.
-- Security headers require confirmation that the host honors the headers file.
-- Search Console verification pending until site is deployed; sitemap submission to follow.
-- Live-browser verification still recommended: Solutions dropdown on mobile, contact form submission, visual pass.
+- Finance module inconsistency on Apps page (left as-is): "Live" status vs. Web/Android/iOS under development indicators; eight modules claimed but only seven named (Assets omitted).
+- Homepage "Explore Our Ecosystem" points to `/serve` — not explicitly confirmed as target.
+- "Discover" as group name for How/Serve was an assistant suggestion — user hasn't confirmed.
+- Analytics: no GA4 yet — awaiting Measurement ID from user.
+- CV form: needs live test submission + FormSubmit email activation confirmation.
+- SPA 404s return HTTP 200; needs host server config for status codes.
+- Host must confirm it honors the security headers file.
+- Search Console verification pending deployment; sitemap submission to follow.
+- Recommended live-browser checks: dropdowns (mobile), contact + CV form submissions, visual pass.
