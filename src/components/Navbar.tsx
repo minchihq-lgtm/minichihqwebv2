@@ -219,34 +219,6 @@ export default function Navbar() {
               )}
             </NavLink>
 
-            {groups.map((g) => (
-              <div
-                key={g.label}
-                className="relative"
-                onMouseEnter={() => setOpenGroup(g.label)}
-                onMouseLeave={() => setOpenGroup(null)}
-              >
-                <button
-                  type="button"
-                  aria-haspopup="menu"
-                  aria-expanded={openGroup === g.label}
-                  onClick={() => setOpenGroup(openGroup === g.label ? null : g.label)}
-                  className={`relative flex items-center gap-1.5 px-4 py-2 text-sm font-medium outline-none transition-colors duration-300 rounded-lg focus-visible:ring-2 focus-visible:ring-brand-orange ${
-                    groupIsActive(g) ? 'text-navy-800' : 'text-navy-500 hover:text-navy-800'
-                  }`}
-                >
-                  {g.label}
-                  <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-300 ${openGroup === g.label ? 'rotate-180' : ''}`} />
-                  <span
-                    className={`absolute left-4 right-4 -bottom-px h-px gradient-brand transition-transform duration-300 origin-left ${
-                      groupIsActive(g) ? 'scale-x-100' : 'scale-x-0'
-                    }`}
-                  />
-                </button>
-                <GroupMenu group={g} open={openGroup === g.label} onNavigate={() => setOpenGroup(null)} layout="desktop" />
-              </div>
-            ))}
-
             <div
               className="relative"
               onMouseEnter={() => setSolutionsOpen(true)}
@@ -279,6 +251,34 @@ export default function Navbar() {
                 <SolutionsMenu layout="desktop" onNavigate={() => setSolutionsOpen(false)} />
               </div>
             </div>
+
+            {groups.map((g) => (
+              <div
+                key={g.label}
+                className="relative"
+                onMouseEnter={() => setOpenGroup(g.label)}
+                onMouseLeave={() => setOpenGroup(null)}
+              >
+                <button
+                  type="button"
+                  aria-haspopup="menu"
+                  aria-expanded={openGroup === g.label}
+                  onClick={() => setOpenGroup(openGroup === g.label ? null : g.label)}
+                  className={`relative flex items-center gap-1.5 px-4 py-2 text-sm font-medium outline-none transition-colors duration-300 rounded-lg focus-visible:ring-2 focus-visible:ring-brand-orange ${
+                    groupIsActive(g) ? 'text-navy-800' : 'text-navy-500 hover:text-navy-800'
+                  }`}
+                >
+                  {g.label}
+                  <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-300 ${openGroup === g.label ? 'rotate-180' : ''}`} />
+                  <span
+                    className={`absolute left-4 right-4 -bottom-px h-px gradient-brand transition-transform duration-300 origin-left ${
+                      groupIsActive(g) ? 'scale-x-100' : 'scale-x-0'
+                    }`}
+                  />
+                </button>
+                <GroupMenu group={g} open={openGroup === g.label} onNavigate={() => setOpenGroup(null)} layout="desktop" />
+              </div>
+            ))}
           </div>
 
           <div className="hidden lg:flex items-center gap-4">
@@ -326,20 +326,6 @@ export default function Navbar() {
             Home
           </NavLink>
 
-          {groups.map((g) => (
-            <div key={g.label}>
-              <button
-                onClick={() => setMobileOpenGroup(mobileOpenGroup === g.label ? null : g.label)}
-                className="flex w-full items-center justify-between rounded-xl px-4 py-3.5 text-base font-medium text-navy-600 hover:bg-navy-50 transition-colors"
-                aria-expanded={mobileOpenGroup === g.label}
-              >
-                {g.label}
-                <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${mobileOpenGroup === g.label ? 'rotate-180' : ''}`} />
-              </button>
-              <GroupMenu group={g} open={mobileOpenGroup === g.label} onNavigate={() => setMobileOpenGroup(null)} layout="mobile" />
-            </div>
-          ))}
-
           <button
             onClick={() => setMobileSolutionsOpen((v) => !v)}
             className="flex w-full items-center justify-between rounded-xl px-4 py-3.5 text-base font-medium text-navy-600 hover:bg-navy-50 transition-colors"
@@ -355,6 +341,20 @@ export default function Navbar() {
           >
             <SolutionsMenu layout="mobile" onNavigate={() => setMobileSolutionsOpen(false)} />
           </div>
+
+          {groups.map((g) => (
+            <div key={g.label}>
+              <button
+                onClick={() => setMobileOpenGroup(mobileOpenGroup === g.label ? null : g.label)}
+                className="flex w-full items-center justify-between rounded-xl px-4 py-3.5 text-base font-medium text-navy-600 hover:bg-navy-50 transition-colors"
+                aria-expanded={mobileOpenGroup === g.label}
+              >
+                {g.label}
+                <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${mobileOpenGroup === g.label ? 'rotate-180' : ''}`} />
+              </button>
+              <GroupMenu group={g} open={mobileOpenGroup === g.label} onNavigate={() => setMobileOpenGroup(null)} layout="mobile" />
+            </div>
+          ))}
 
           <a
             href="https://business.minchihq.com/login"
